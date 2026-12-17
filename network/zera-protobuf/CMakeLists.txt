@@ -17,6 +17,18 @@ target_link_libraries(zeraprotobuf
     ${Protobuf_LIBRARIES}
     )
 
+# Since Fedora 45
+message(STATUS "Found Protobuf (Module mode): v${Protobuf_VERSION}")
+if(Protobuf_VERSION VERSION_GREATER_EQUAL "6.32")
+    message(STATUS "Protobuf >= 6.32 detected: linking Abseil log_internal targets")
+    find_package(absl CONFIG REQUIRED)
+    target_link_libraries(zeraprotobuf
+        PUBLIC
+        absl::log_internal_check_op
+        absl::log_internal_message
+    )
+endif()
+
 target_include_directories(zeraprotobuf
     PUBLIC
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/zeraprotobuf>
